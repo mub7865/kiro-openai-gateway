@@ -151,24 +151,23 @@ BASE_RETRY_DELAY: float = 1.0
 # External model names (OpenAI-compatible) -> internal Kiro IDs
 # Clients use external names, and we convert them to internal ones
 MODEL_MAPPING: Dict[str, str] = {
-    # Claude Opus 4.5 - top-tier model
+    # Claude 4.5 series
     "claude-opus-4-5": "claude-opus-4.5",
-    "claude-opus-4-5-20251101": "claude-opus-4.5",
-    
-    # Claude Haiku 4.5 - fast model
+    "claude-sonnet-4-5": "claude-sonnet-4.5",
     "claude-haiku-4-5": "claude-haiku-4.5",
-    "claude-haiku-4.5": "claude-haiku-4.5",  # Direct passthrough
     
-    # Claude Sonnet 4.5 - enhanced model
-    "claude-sonnet-4-5": "CLAUDE_SONNET_4_5_20250929_V1_0",
-    "claude-sonnet-4-5-20250929": "CLAUDE_SONNET_4_5_20250929_V1_0",
+    # Claude 4 series
+    "claude-sonnet-4": "claude-sonnet-4",
     
-    # Claude Sonnet 4 - balanced model
-    "claude-sonnet-4": "CLAUDE_SONNET_4_20250514_V1_0",
-    "claude-sonnet-4-20250514": "CLAUDE_SONNET_4_20250514_V1_0",
+    # Legacy/Full IDs (kept for backward compatibility if needed)
+    "claude-sonnet-4-5-20250929": "claude-sonnet-4.5",
+    "claude-sonnet-4-20250514": "claude-sonnet-4",
+    "claude-3-7-sonnet-20250219": "claude-sonnet-4", # Mapping to available sonnet
     
-    # Claude 3.7 Sonnet - legacy model
-    "claude-3-7-sonnet-20250219": "CLAUDE_3_7_SONNET_20250219_V1_0",
+    # New models from Kiro
+    "deepseek-3-2": "deepseek-3.2",
+    "minimax-m2-1": "minimax-m2.1",
+    "qwen3-coder": "qwen3-coder-next",
     
     # Aliases for convenience
     "auto": "claude-sonnet-4.5",
@@ -177,14 +176,12 @@ MODEL_MAPPING: Dict[str, str] = {
 # List of available models for /v1/models endpoint
 # These models will be displayed to clients as available
 AVAILABLE_MODELS: List[str] = [
-    "claude-opus-4-5",
-    "claude-opus-4-5-20251101",
-    "claude-haiku-4-5",
     "claude-sonnet-4-5",
-    "claude-sonnet-4-5-20250929",
     "claude-sonnet-4",
-    "claude-sonnet-4-20250514",
-    "claude-3-7-sonnet-20250219",
+    "claude-haiku-4-5",
+    "deepseek-3-2",
+    "minimax-m2-1",
+    "qwen3-coder",
 ]
 
 # ==================================================================================================
